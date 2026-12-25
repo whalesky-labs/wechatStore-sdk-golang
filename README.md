@@ -1,0 +1,1 @@
+# wechatStore-sdk-golang
