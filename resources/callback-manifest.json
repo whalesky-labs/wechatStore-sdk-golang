@@ -1,0 +1,2731 @@
+{
+  "source": "https://developers.weixin.qq.com/doc/store/shop/dev_before/message_push.html",
+  "events": [
+    {
+      "title": "API 变更日志回调",
+      "eventName": "ApiDiffEvent",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/common_callback/API_change_log_callback.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "接收通知的微信小店 UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "微信平台标识的 OpenID，为固定值"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间，Unix 时间戳，即自 1970-01-01 00:00:00 UTC（北京时间 1970-01-01 08:00:00）起至当前的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型，固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型，本接口固定为 api_diff"
+          },
+          {
+            "参数名": "changelog_url",
+            "类型": "string",
+            "说明": "API 变更日志文档链接，可点击查看详细变更信息"
+          },
+          {
+            "参数名": "api_changes",
+            "类型": "objarray",
+            "说明": "API 变更详情数组，每个元素为一个 API 变更对象"
+          },
+          {
+            "参数名": "change_time",
+            "类型": "number",
+            "说明": "API 变更发生时间，Unix 时间戳，即自 1970-01-01 00:00:00 UTC（北京时间 1970-01-01 08:00:00）起至当前的总秒数"
+          }
+        ],
+        "Body.api_changes(Array) `Object Payload`": [
+          {
+            "参数名": "chinese_name",
+            "类型": "string",
+            "说明": "API 的中文名称，便于商户直观识别接口用途"
+          },
+          {
+            "参数名": "cgi_path",
+            "类型": "string",
+            "说明": "API 的接口路径（CGI 路径），唯一标识该接口"
+          },
+          {
+            "参数名": "doc_url",
+            "类型": "string",
+            "说明": "API 官方文档链接，商户可通过该链接查看接口的完整说明"
+          },
+          {
+            "参数名": "change_content",
+            "类型": "string",
+            "说明": "API 的具体变更内容描述"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "结算账户变更回调",
+      "eventName": "channels_ec_acct_notify",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/funds_callback/channels_ec_acct_notify.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间，Unix时间戳，即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型，固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型，本接口固定为 channels_ec_acct_notify"
+          },
+          {
+            "参数名": "account_info",
+            "类型": "object",
+            "说明": "object AccountInfo"
+          }
+        ],
+        "Body.account_info `Object Payload`": [
+          {
+            "参数名": "event",
+            "类型": "number",
+            "说明": "结算账户变更事件, 1.修改结算账户"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "售后单更新通知",
+      "eventName": "channels_ec_aftersale_update",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/aftersale_callback/channels_ec_aftersale_update.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "固定的OpenID"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间，Unix时间戳，即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型，固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型，本接口固定为 channels_ec_aftersale_update"
+          },
+          {
+            "参数名": "finder_shop_aftersale_status_update",
+            "类型": "object",
+            "说明": "事件主体"
+          },
+          {
+            "参数名": "wxa_vip_discounted_price",
+            "类型": "number",
+            "说明": "小程序会员已经优惠金额，单位分"
+          }
+        ],
+        "Body.finder_shop_aftersale_status_update `Object Payload`": [
+          {
+            "参数名": "status",
+            "类型": "string",
+            "说明": "售后单状态",
+            "枚举": "枚举值"
+          },
+          {
+            "参数名": "after_sale_order_id",
+            "类型": "string",
+            "说明": "小店售后单号",
+            "枚举": "-"
+          },
+          {
+            "参数名": "order_id",
+            "类型": "string",
+            "说明": "小店订单号",
+            "枚举": "-"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "品牌资质事件通知",
+      "eventName": "channels_ec_brand",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/brand_callback/brand_event.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "微信团队的OpenID(固定值)"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间，Unix时间戳，即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型，固定为event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型，本接口固定为channels_ec_brand"
+          },
+          {
+            "参数名": "BrandEvent",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.BrandEvent `Object Payload`": [
+          {
+            "参数名": "brand_id",
+            "类型": "number(uint64)",
+            "说明": "品牌库中的品牌编号",
+            "枚举": "-"
+          },
+          {
+            "参数名": "status",
+            "类型": "string",
+            "说明": "品牌资质状态",
+            "枚举": "枚举值"
+          },
+          {
+            "参数名": "reason",
+            "类型": "string",
+            "说明": "审核原因，非必填字段",
+            "枚举": "-"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "小店状态变更回调事件",
+      "eventName": "channels_ec_change_status",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/storebasics_callback/channels_ec_basic_change_status.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "用户的OpenID"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间,Unix时间戳，即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型,固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型,本接口固定为 channels_ec_change_status"
+          },
+          {
+            "参数名": "appid",
+            "类型": "string",
+            "说明": "appid"
+          },
+          {
+            "参数名": "change_timestamp",
+            "类型": "number",
+            "说明": "Unix时间戳，即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "old_status",
+            "类型": "string",
+            "说明": "扭转前的店铺状态"
+          },
+          {
+            "参数名": "new_status",
+            "类型": "string",
+            "说明": "扭转后的店铺状态"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "小店最终注销回调事件",
+      "eventName": "channels_ec_close_store",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/storebasics_callback/channels_ec_basic_close_store.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "用户的OpenID"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间,Unix时间戳，即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型,固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型,本接口固定为 channels_ec_close_store"
+          },
+          {
+            "参数名": "appid",
+            "类型": "string",
+            "说明": "appid"
+          },
+          {
+            "参数名": "close_timestamp",
+            "类型": "number",
+            "说明": "Unix时间戳，即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "纠纷单更新通知",
+      "eventName": "channels_ec_complaint_update",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/aftersale_callback/channels_ec_complaint_update.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "固定的OpenID"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间，Unix时间戳，即格林威治时间1970年01月01日00时00分00秒（北京时间1970年01月01日08时00分00秒）起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型，固定为event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型，本接口固定为 channels_ec_complaint_update"
+          },
+          {
+            "参数名": "finder_shop_complaint",
+            "类型": "object",
+            "说明": "纠纷单状态"
+          }
+        ],
+        "Body.finder_shop_complaint `Object Payload`": [
+          {
+            "参数名": "complaint_status",
+            "类型": "number",
+            "说明": "纠纷单状态",
+            "枚举": "枚举值"
+          },
+          {
+            "参数名": "after_sale_order_id",
+            "类型": "string",
+            "说明": "小店售后单号",
+            "枚举": "-"
+          },
+          {
+            "参数名": "complaint_id",
+            "类型": "string",
+            "说明": "纠纷单号",
+            "枚举": "-"
+          },
+          {
+            "参数名": "order_id",
+            "类型": "string",
+            "说明": "小店订单号",
+            "枚举": "-"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "创建优惠券通知",
+      "eventName": "channels_ec_coupon_create",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/coupon_callback/channels_ec_coupon_create.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "微信团队的 OpenID（固定值）"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间，Unix时间戳，即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型,固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型,本接口固定为 channels_ec_coupon_create"
+          },
+          {
+            "参数名": "coupon_info",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.coupon_info `Object Payload`": [
+          {
+            "参数名": "coupon_id",
+            "类型": "string",
+            "说明": "优惠券ID"
+          },
+          {
+            "参数名": "create_time",
+            "类型": "string",
+            "说明": "创建时间"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "删除优惠券通知",
+      "eventName": "channels_ec_coupon_delete",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/coupon_callback/channels_ec_coupon_delete.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "微信团队的 OpenID（固定值）"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间,Unix时间戳。即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型,固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型,本接口固定为 channels_ec_coupon_delete"
+          },
+          {
+            "参数名": "coupon_info",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.coupon_info `Object Payload`": [
+          {
+            "参数名": "coupon_id",
+            "类型": "string",
+            "说明": "优惠券ID"
+          },
+          {
+            "参数名": "delete_time",
+            "类型": "string",
+            "说明": "删除时间"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "优惠券过期通知",
+      "eventName": "channels_ec_coupon_expire",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/coupon_callback/channels_ec_coupon_expire.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "微信团队的 OpenID（固定值）"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间,Unix时间戳。即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型,固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型,本接口固定为 channels_ec_coupon_expire"
+          },
+          {
+            "参数名": "coupon_info",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.coupon_info `Object Payload`": [
+          {
+            "参数名": "coupon_id",
+            "类型": "string",
+            "说明": "优惠券ID"
+          },
+          {
+            "参数名": "expire_time",
+            "类型": "string",
+            "说明": "过期时间"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "优惠券信息更新通知",
+      "eventName": "channels_ec_coupon_info_change",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/coupon_callback/channels_ec_coupon_info_change.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "微信团队的 OpenID（固定值）"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间,Unix时间戳，即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型,固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型,本接口固定为 channels_ec_coupon_info_change"
+          },
+          {
+            "参数名": "coupon_info",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.coupon_info `Object Payload`": [
+          {
+            "参数名": "coupon_id",
+            "类型": "string",
+            "说明": "优惠券ID"
+          },
+          {
+            "参数名": "change_time",
+            "类型": "string",
+            "说明": "更新时间"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "作废优惠券通知",
+      "eventName": "channels_ec_coupon_invalid",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/coupon_callback/channels_ec_coupon_invalid.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "微信团队的 OpenID（固定值）"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间,Unix时间戳。即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型,固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型,本接口固定为 channels_ec_coupon_invalid"
+          },
+          {
+            "参数名": "coupon_info",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.coupon_info `Object Payload`": [
+          {
+            "参数名": "coupon_id",
+            "类型": "string",
+            "说明": "优惠券ID"
+          },
+          {
+            "参数名": "invalid_time",
+            "类型": "string",
+            "说明": "作废时间"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "领取优惠券通知",
+      "eventName": "channels_ec_coupon_receive",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/coupon_callback/channels_ec_coupon_receive.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "领券用户的OpenID"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间,Unix时间戳。即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型,固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型,本接口固定为 channels_ec_coupon_receive"
+          },
+          {
+            "参数名": "receive_info",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.receive_info `Object Payload`": [
+          {
+            "参数名": "coupon_id",
+            "类型": "string",
+            "说明": "优惠券ID"
+          },
+          {
+            "参数名": "user_coupon_id",
+            "类型": "string",
+            "说明": "用户优惠券ID"
+          },
+          {
+            "参数名": "receive_time",
+            "类型": "string",
+            "说明": "领券时间"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "用户进入下单页获取初始会员权益",
+      "eventName": "channels_ec_gen_order_info_init",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/wxa_callback/channels_ec_gen_order_info_init.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小程序UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "小程序用户OpenID"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间,Unix时间戳"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型,固定为event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型,本接口固定为channels_ec_gen_order_info_init"
+          },
+          {
+            "参数名": "gen_order_info",
+            "类型": "object",
+            "说明": "订单信息主体结构体"
+          }
+        ],
+        "Body.gen_order_info `Object Payload`": [
+          {
+            "参数名": "gen_order_info.shop_appid",
+            "类型": "string",
+            "说明": "店铺appid"
+          },
+          {
+            "参数名": "gen_order_info.order_session_id",
+            "类型": "string",
+            "说明": "下单页面的会话id"
+          },
+          {
+            "参数名": "gen_order_info.scene",
+            "类型": "number",
+            "说明": "场景，1: 自购，2: 群送礼，3: 单聊送礼"
+          },
+          {
+            "参数名": "gen_order_info.product_infos",
+            "类型": "objarray",
+            "说明": "商品信息"
+          },
+          {
+            "参数名": "gen_order_info.price_info",
+            "类型": "object",
+            "说明": "价格信息"
+          }
+        ],
+        "Body.gen_order_info.gen_order_info.product_infos(Array) `Object Payload`": [
+          {
+            "参数名": "product_id",
+            "类型": "string",
+            "说明": "商品spuid"
+          },
+          {
+            "参数名": "sku_id",
+            "类型": "string",
+            "说明": "商品skuid"
+          },
+          {
+            "参数名": "sku_cnt",
+            "类型": "number",
+            "说明": "sku数量"
+          },
+          {
+            "参数名": "sale_price",
+            "类型": "number",
+            "说明": "售卖单价，单位为分"
+          },
+          {
+            "参数名": "shop_discounted_price",
+            "类型": "number",
+            "说明": "商家优惠金额，单位为分"
+          },
+          {
+            "参数名": "order_product_coupon_info_list",
+            "类型": "objarray",
+            "说明": "商品优惠券信息"
+          }
+        ],
+        "Body.gen_order_info.gen_order_info.product_infos(Array).order_product_coupon_info_list `Object Payload`": [
+          {
+            "参数名": "user_coupon_id",
+            "类型": "string",
+            "说明": "用户优惠券id"
+          },
+          {
+            "参数名": "coupon_type",
+            "类型": "number",
+            "说明": "优惠券类型，1:商家优惠"
+          },
+          {
+            "参数名": "discounted_price",
+            "类型": "number",
+            "说明": "优惠金额，单位为分，该张优惠券抵扣该商品的金额"
+          }
+        ],
+        "Body.gen_order_info.gen_order_info.price_info `Object Payload`": [
+          {
+            "参数名": "product_price_before_vip_discount",
+            "类型": "number",
+            "说明": "会员优惠前商品价格，单位为分"
+          },
+          {
+            "参数名": "product_price",
+            "类型": "number",
+            "说明": "商品总价，单位为分"
+          },
+          {
+            "参数名": "shop_discounted_price",
+            "类型": "number",
+            "说明": "商家优惠金额，单位为分"
+          }
+        ],
+        "返回体 `Response Payload`": [
+          {
+            "参数名": "errcode",
+            "类型": "number",
+            "必填": "是",
+            "说明": "错误码"
+          },
+          {
+            "参数名": "errmsg",
+            "类型": "string",
+            "必填": "是",
+            "说明": "错误信息"
+          },
+          {
+            "参数名": "info.vip_discounted_price",
+            "类型": "number",
+            "必填": "是",
+            "说明": "会员优惠总金额，单位为分"
+          },
+          {
+            "参数名": "info.product_infos",
+            "类型": "objarray",
+            "必填": "是",
+            "说明": "商品列表"
+          },
+          {
+            "参数名": "info. unuse_shop_discount",
+            "类型": "number",
+            "必填": "否",
+            "说明": "是否叠加使用优惠，0为叠加，1为不叠加、仅用小程序优惠；默认为0，会叠加使用优惠；如果希望不使用小程序优惠，仅使用小店优惠，需要使用默认值0，并把优惠金额也传0即可。"
+          }
+        ],
+        "Res.info.product_infos(Array) `Object Payload`": [
+          {
+            "参数名": "product_id",
+            "类型": "string",
+            "必填": "是",
+            "说明": "商品spuid"
+          },
+          {
+            "参数名": "sku_id",
+            "类型": "string",
+            "必填": "是",
+            "说明": "商品skuid"
+          },
+          {
+            "参数名": "vip_discounted_price",
+            "类型": "number",
+            "必填": "是",
+            "说明": "会员优惠金额"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "保障单更新通知",
+      "eventName": "channels_ec_guarantee_update",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/aftersale_callback/channels_ec_guarantee_update.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "固定的OpenID"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间，Unix时间戳，即格林威治时间1970年01月01日00时00分00秒（北京时间1970年01月01日08时00分00秒）起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型，固定为event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型，本接口固定为channels_ec_guarantee_update"
+          },
+          {
+            "参数名": "finder_shop_guarantee_status_update",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.finder_shop_guarantee_status_update `Object Payload`": [
+          {
+            "参数名": "status",
+            "类型": "string",
+            "说明": "保障单状态",
+            "枚举": "枚举值"
+          },
+          {
+            "参数名": "guarantee_order_id",
+            "类型": "string",
+            "说明": "小店保障单号",
+            "枚举": "-"
+          },
+          {
+            "参数名": "order_id",
+            "类型": "string",
+            "说明": "小店订单号",
+            "枚举": "-"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "订单取消",
+      "eventName": "channels_ec_order_cancel",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/order_callback/channels_ec_order_cancel.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "订单用户的OpenID"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间，Unix时间戳，即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型，固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型，本接口固定为 channels_ec_order_cancel"
+          },
+          {
+            "参数名": "order_info",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.order_info `Object Payload`": [
+          {
+            "参数名": "order_id",
+            "类型": "number",
+            "说明": "订单号"
+          },
+          {
+            "参数名": "cancel_type",
+            "类型": "number",
+            "说明": "1:用户取消；2:超时取消；3:全部商品售后完成,订单取消"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "订单确认收货",
+      "eventName": "channels_ec_order_confirm",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/order_callback/channels_ec_order_confirm.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "订单用户的OpenID"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间，Unix时间戳，即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型，固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型，本接口固定为 channels_ec_order_confirm"
+          },
+          {
+            "参数名": "order_info",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.order_info `Object Payload`": [
+          {
+            "参数名": "order_id",
+            "类型": "number",
+            "说明": "订单号"
+          },
+          {
+            "参数名": "confirm_type",
+            "类型": "number",
+            "说明": "1:用户确认收货；2:超时自动确认收货"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "订单发货",
+      "eventName": "channels_ec_order_deliver",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/order_callback/channels_ec_order_deliver.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "订单用户的OpenID"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间，Unix时间戳，即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型，固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型，本接口固定为 channels_ec_order_deliver"
+          },
+          {
+            "参数名": "order_info",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.order_info `Object Payload`": [
+          {
+            "参数名": "order_id",
+            "类型": "number",
+            "说明": "订单号"
+          },
+          {
+            "参数名": "finish_delivery",
+            "类型": "number",
+            "说明": "0:尚未全部发货；1:全部商品发货完成"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "订单其他信息更新",
+      "eventName": "channels_ec_order_ext_info_update",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/order_callback/channels_ec_order_ext_info.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "订单用户的OpenID"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间，Unix时间戳，即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型，固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型，本接口固定为 channels_ec_order_ext_info_update"
+          },
+          {
+            "参数名": "order_info",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.order_info `Object Payload`": [
+          {
+            "参数名": "order_id",
+            "类型": "number",
+            "说明": "订单号"
+          },
+          {
+            "参数名": "type",
+            "类型": "number",
+            "说明": "1：联盟佣金信息\n2：商家主动地址修改或通过用户修改地址申请\n3：商家备注修改\n4：用户发起申请修改收货地址，特殊条件下需要商家审批\n5：订单虚拟号码信息更新\n6：分享员信息更新\n7：用户催发货\n8：商家修改礼物单备注\n9：用户发起发货前更换sku请求\n10：商家同意用户发货前更换sku请求\n11：用户收礼时更换sku\n12：商家修改订单价格\n13：真实号审核结果\n14：分配代发\n15：取消代发\n16：买家已同意修改，请按新地址发货\n17：买家已拒绝修改，请按原地址发货\n18：买家超时未确认，修改申请已失效\n19：买家已主动修改地址，请按新地址发货\n20：该订单已发货，修改申请已失效\n21: 用户同意发货协商申请\n22: 用户拒绝发货协商申请\n23: 发货协商超时\n24: 分配供货单\n25: 用户预约具体发货时间\n26: 用户预约暂不发货\n27: 限制发货\n28: 取消限制发货"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "订单下单",
+      "eventName": "channels_ec_order_new",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/order_callback/channels_ec_order_new.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "订单用户的OpenID"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间，Unix时间戳，即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型，固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型，本接口固定为 channels_ec_order_new"
+          },
+          {
+            "参数名": "order_info",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.order_info `Object Payload`": [
+          {
+            "参数名": "order_id",
+            "类型": "number",
+            "说明": "订单号"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "订单支付成功",
+      "eventName": "channels_ec_order_pay",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/order_callback/channels_ec_order_pay.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "订单用户的OpenID"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间，Unix时间戳，即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型，固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型，本接口固定为 channels_ec_order_pay"
+          },
+          {
+            "参数名": "order_info",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.order_info `Object Payload`": [
+          {
+            "参数名": "order_id",
+            "类型": "number",
+            "说明": "订单号"
+          },
+          {
+            "参数名": "pay_time",
+            "类型": "number",
+            "说明": "支付时间，秒级时间戳"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "订单结算成功",
+      "eventName": "channels_ec_order_settle",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/order_callback/channels_ec_order_settle.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "订单用户的OpenID"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间，Unix时间戳，即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型，固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型，本接口固定为 channels_ec_order_settle"
+          },
+          {
+            "参数名": "order_info",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.order_info `Object Payload`": [
+          {
+            "参数名": "order_id",
+            "类型": "number",
+            "说明": "订单号"
+          },
+          {
+            "参数名": "settle_time",
+            "类型": "number",
+            "说明": "结算成功时间，秒级时间戳"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "用户取消使用会员权益",
+      "eventName": "channels_ec_order_unuse_vip_discount",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/wxa_callback/channels_ec_order_unuse_vip_discount.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小程序UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "小程序用户OpenID"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间,Unix时间戳"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型,固定为event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型,本接口固定为channels_ec_order_unuse_vip_discount"
+          },
+          {
+            "参数名": "order_info.shop_appid",
+            "类型": "string",
+            "说明": "店铺appid"
+          },
+          {
+            "参数名": "order_info.order_session_id",
+            "类型": "string",
+            "说明": "下单页面的会话id"
+          },
+          {
+            "参数名": "order_info.unique_id",
+            "类型": "string",
+            "说明": "用户某次下单行为的唯一id，与channels_ec_order_use_vip_discount事件的同名字段对应"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "用户下单使用会员权益",
+      "eventName": "channels_ec_order_use_vip_discount",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/wxa_callback/channels_ec_order_use_vip_discount.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小程序UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "小程序用户OpenID"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间,Unix时间戳"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型,固定为event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型,固定为channels_ec_order_use_vip_discount"
+          },
+          {
+            "参数名": "order_info.shop_appid",
+            "类型": "string",
+            "说明": "店铺appid"
+          },
+          {
+            "参数名": "order_info.order_session_id",
+            "类型": "string",
+            "说明": "下单页面的会话id"
+          },
+          {
+            "参数名": "order_info.scene",
+            "类型": "number",
+            "说明": "场景：1-自购,2-群送礼,3-单聊送礼"
+          },
+          {
+            "参数名": "order_info.unique_id",
+            "类型": "string",
+            "说明": "用户某次下单行为的唯一id"
+          },
+          {
+            "参数名": "order_info.price_info.product_price_before_vip_discount",
+            "类型": "number",
+            "说明": "会员优惠前商品价格（单位：分）"
+          },
+          {
+            "参数名": "order_info.price_info.vip_discounted_price",
+            "类型": "number",
+            "说明": "会员优惠总金额（单位：分），即会员优惠前商品价格与会员优惠后商品价格之差"
+          },
+          {
+            "参数名": "order_info.price_info.product_price_after_vip_discount",
+            "类型": "number",
+            "说明": "会员优惠后商品价格（单位：分），即会员优惠前商品价格减去会员优惠总金额"
+          }
+        ],
+        "返回体 `Response Payload`": [
+          {
+            "参数名": "errcode",
+            "类型": "number",
+            "必填": "是",
+            "说明": "错误码"
+          },
+          {
+            "参数名": "errmsg",
+            "类型": "string",
+            "必填": "是",
+            "说明": "错误信息"
+          },
+          {
+            "参数名": "result",
+            "类型": "number",
+            "必填": "是",
+            "说明": "下单确认结果, 1: 允许下单, 2: 不允许下单, 本字段为空或者填写其他值时拦截下单"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "订单待发货",
+      "eventName": "channels_ec_order_wait_shipping",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/order_callback/channels_ec_order_wait_shipping.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "订单用户的OpenID"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间，Unix时间戳，即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型，固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型，本接口固定为 channels_ec_order_wait_shipping"
+          },
+          {
+            "参数名": "order_info",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.order_info `Object Payload`": [
+          {
+            "参数名": "order_id",
+            "类型": "number",
+            "说明": "订单号"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "用户优惠券过期通知",
+      "eventName": "channels_ec_user_coupon_expire",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/coupon_callback/channels_ec_user_coupon_expire.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "优惠券所属用户的OpenID"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间,Unix时间戳。即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型,固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型,本接口固定为 channels_ec_user_coupon_expire"
+          },
+          {
+            "参数名": "user_coupon_info",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.user_coupon_info `Object Payload`": [
+          {
+            "参数名": "coupon_id",
+            "类型": "string",
+            "说明": "优惠ID"
+          },
+          {
+            "参数名": "user_coupon_id",
+            "类型": "string",
+            "说明": "用户优惠券ID（参考获取用户优惠券详情接口）"
+          },
+          {
+            "参数名": "expire_time",
+            "类型": "string",
+            "说明": "过期时间"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "优惠券返还通知",
+      "eventName": "channels_ec_user_coupon_unuse",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/coupon_callback/channels_ec_user_coupon_unuse.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "优惠券返还用户的OpenID"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间,Unix时间戳。即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型,固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型,本接口固定为 channels_ec_user_coupon_unuse"
+          },
+          {
+            "参数名": "use_info",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.use_info `Object Payload`": [
+          {
+            "参数名": "coupon_id",
+            "类型": "string",
+            "说明": "优惠券ID"
+          },
+          {
+            "参数名": "user_coupon_id",
+            "类型": "string",
+            "说明": "用户优惠券ID"
+          },
+          {
+            "参数名": "order_id",
+            "类型": "string",
+            "说明": "用券的订单ID"
+          },
+          {
+            "参数名": "unuse_time",
+            "类型": "string",
+            "说明": "返还时间"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "优惠券核销通知",
+      "eventName": "channels_ec_user_coupon_use",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/coupon_callback/channels_ec_user_coupon_use.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "优惠券返还用户的OpenID"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间,Unix时间戳。即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型,固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型,本接口固定为 channels_ec_user_coupon_unuse"
+          },
+          {
+            "参数名": "use_info",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.use_info `Object Payload`": [
+          {
+            "参数名": "coupon_id",
+            "类型": "string",
+            "说明": "优惠券ID"
+          },
+          {
+            "参数名": "user_coupon_id",
+            "类型": "string",
+            "说明": "用户优惠券ID"
+          },
+          {
+            "参数名": "order_id",
+            "类型": "string",
+            "说明": "用券的订单ID"
+          },
+          {
+            "参数名": "use_time",
+            "类型": "string",
+            "说明": "核销时间"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "用户静默关联小店会员通知",
+      "eventName": "channels_ec_vip_user_auto_add",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/wxa_callback/channels_ec_vip_user_auto_add.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小程序UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "小程序用户OpenID"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间,Unix时间戳"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型,固定为event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型,本接口固定为channels_ec_vip_user_auto_add"
+          },
+          {
+            "参数名": "info.identity",
+            "类型": "string",
+            "说明": "小程序定义的用户会员身份"
+          },
+          {
+            "参数名": "info.outer_userid",
+            "类型": "string",
+            "说明": "小程序定义的用户会员id"
+          },
+          {
+            "参数名": "info.shop_appid",
+            "类型": "string",
+            "说明": "小店appid"
+          },
+          {
+            "参数名": "info.add_time",
+            "类型": "number",
+            "说明": "关联成功时间戳，单位为秒"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "静默关联时获取小程序会员信息",
+      "eventName": "channels_ec_vip_user_info_get",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/wxa_callback/channels_ec_vip_user_info_get.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小程序UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "小程序用户OpenID"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间,Unix时间戳"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型,固定为event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型,本接口固定为channels_ec_vip_user_info_get"
+          },
+          {
+            "参数名": "info.shop_appid",
+            "类型": "string",
+            "说明": "店铺appid"
+          }
+        ],
+        "返回体 `Response Payload`": [
+          {
+            "参数名": "errcode",
+            "类型": "number",
+            "必填": "是",
+            "说明": "错误码"
+          },
+          {
+            "参数名": "errmsg",
+            "类型": "string",
+            "必填": "是",
+            "说明": "错误信息"
+          },
+          {
+            "参数名": "info.is_vip",
+            "类型": "bool",
+            "必填": "是",
+            "说明": "是否为会员，true为是，false为否。当返回true时，本次关联会走静默关联，无需用户跳转小程序进行确认"
+          },
+          {
+            "参数名": "info.identity",
+            "类型": "string",
+            "必填": "是",
+            "说明": "is_vip为true时，需填写小程序定义的用户会员身份"
+          },
+          {
+            "参数名": "info.outer_userid",
+            "类型": "string",
+            "必填": "是",
+            "说明": "is_vip为true时，可填写小程序定义的用户会员id"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "提现回调",
+      "eventName": "channels_ec_withdraw_notify",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/funds_callback/channels_ec_withdraw_notify.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间，Unix时间戳，即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型，固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型，本接口固定为 channels_ec_withdraw_notify"
+          },
+          {
+            "参数名": "withdraw_info",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.withdraw_info `Object Payload`": [
+          {
+            "参数名": "withdraw_id",
+            "类型": "string",
+            "说明": "提现单号"
+          },
+          {
+            "参数名": "event",
+            "类型": "number",
+            "说明": "提现事件。1.发起提现，生成二维码 2.扫码验证成功，申请提现 3.提现成功 4.提现失败"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "客服消息事件",
+      "eventName": "commkf_send_msg_to_kf",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/kf_callback/kf_msg_event.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "小店用户的OpenID"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间，Unix时间戳，即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型，固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型，本接口固定为 commkf_send_msg_to_kf"
+          },
+          {
+            "参数名": "msg_id",
+            "类型": "string",
+            "说明": "用户发送该条消息的所捆绑的单调自增msg_id"
+          },
+          {
+            "参数名": "msg_type",
+            "类型": "object",
+            "说明": "消息类型, 参考发送消息中的消息类型"
+          },
+          {
+            "参数名": "msg_event",
+            "类型": "object",
+            "说明": "事件类型"
+          },
+          {
+            "参数名": "text",
+            "类型": "object",
+            "说明": "当msg_type为text时，则会返回text对应消息结构体"
+          },
+          {
+            "参数名": "video",
+            "类型": "object",
+            "说明": "当msg_type为video时，则会返回video对应消息结构体"
+          },
+          {
+            "参数名": "image",
+            "类型": "object",
+            "说明": "当msg_type为image时，则会返回image对应消息结构体"
+          },
+          {
+            "参数名": "file",
+            "类型": "object",
+            "说明": "当msg_type为file时，则会返回file对应消息结构体"
+          },
+          {
+            "参数名": "product_share",
+            "类型": "object",
+            "说明": "当msg_type为product_share时，则会返回product_share对应消息结构体"
+          },
+          {
+            "参数名": "order_share",
+            "类型": "object",
+            "说明": "当msg_type为order_share时，则会返回order_share对应消息结构体"
+          },
+          {
+            "参数名": "voice",
+            "类型": "object",
+            "说明": "当msg_type为voice时，则会返回voice对应消息结构体"
+          },
+          {
+            "参数名": "union_id",
+            "类型": "string",
+            "说明": "用户的unionid"
+          },
+          {
+            "参数名": "reference",
+            "类型": "object",
+            "说明": "当 msg_type 为 reference时，则会返回reference对应消息结构体"
+          },
+          {
+            "参数名": "evaluate_result",
+            "类型": "object",
+            "说明": "当 msg_event 为 EVENT_TYPE_EVALUATE_RESULT时，则会返回evaluate_result对应消息结构体"
+          }
+        ],
+        "Body.msg_type `Object Payload`": [
+          {
+            "参数名": "text",
+            "类型": "object",
+            "说明": "msg_type为text"
+          },
+          {
+            "参数名": "video",
+            "类型": "object",
+            "说明": "msg_type为video"
+          },
+          {
+            "参数名": "image",
+            "类型": "object",
+            "说明": "msg_type为image"
+          },
+          {
+            "参数名": "file",
+            "类型": "object",
+            "说明": "msg_type为file"
+          },
+          {
+            "参数名": "product_share",
+            "类型": "object",
+            "说明": "msg_type为product_share"
+          },
+          {
+            "参数名": "order_share",
+            "类型": "object",
+            "说明": "msg_type为order_share"
+          },
+          {
+            "参数名": "voice",
+            "类型": "object",
+            "说明": "msg_type为voice"
+          },
+          {
+            "参数名": "reference",
+            "类型": "object",
+            "说明": "msg_type为reference"
+          }
+        ],
+        "Body.msg_event `Object Payload`": [
+          {
+            "参数名": "EVENT_TYPE_SEND_MSG",
+            "类型": "object",
+            "说明": "用户发送消息时的回调行为"
+          }
+        ],
+        "Body.text `Object Payload`": [
+          {
+            "参数名": "content",
+            "类型": "string",
+            "示例": "测试消息123",
+            "说明": "msg_type为text时，必返回的回报消息"
+          }
+        ],
+        "Body.video `Object Payload`": [
+          {
+            "参数名": "play_length",
+            "类型": "uint32",
+            "示例": "24",
+            "说明": "msg_type为video时，表示返回视频秒数"
+          },
+          {
+            "参数名": "cos_url",
+            "类型": "string",
+            "示例": "https://channels.weixin.qq.com/shop/commkf/downloadmedia?encrypted_param=xxxxx&timestamp=xxxxx&openid=xxxxxxxxx&msg_type=7",
+            "说明": "msg_type为video时，表示返回视频的可下载cos_url"
+          },
+          {
+            "参数名": "ld_img_url",
+            "类型": "string",
+            "示例": "https://channels.weixin.qq.com/shop/commkf/downloadmedia?encrypted_param=xxxxx&timestamp=xxxxx&openid=xxxxxxxxx&msg_type=2",
+            "说明": "msg_type为video时，表示返回视频的封面图"
+          }
+        ],
+        "Body.image `Object Payload`": [
+          {
+            "参数名": "cos_url",
+            "类型": "string",
+            "示例": "https://channels.weixin.qq.com/shop/commkf/downloadmedia?encrypted_param=xxxxx&timestamp=xxxxx&openid=xxxxxxxxx&msg_type=2",
+            "说明": "msg_type为image时，表示返回图片的可下载cos_url"
+          }
+        ],
+        "Body.file `Object Payload`": [
+          {
+            "参数名": "cos_url",
+            "类型": "string",
+            "示例": "https://channels.weixin.qq.com/shop/commkf/downloadmedia?encrypted_param=xxxxx&timestamp=xxxxx&openid=xxxxxxxxx&msg_type=8",
+            "说明": "msg_type为file时，表示返回文件的可下载cos_url"
+          }
+        ],
+        "Body.product_share `Object Payload`": [
+          {
+            "参数名": "product_id",
+            "类型": "string",
+            "示例": "1000018045xxxxx",
+            "说明": "msg_type为product_share时，表示当前用户发送的卡片商品Id"
+          }
+        ],
+        "Body.order_share `Object Payload`": [
+          {
+            "参数名": "order_id",
+            "类型": "string",
+            "示例": "37265222601xxxxxxxxx",
+            "说明": "msg_type为order_share时，表示当前用户发送的卡片订单Id"
+          }
+        ],
+        "Body.voice `Object Payload`": [
+          {
+            "参数名": "translated_msg",
+            "类型": "string",
+            "示例": "您好，问一下这个商品如何下单",
+            "说明": "msg_type为voice时，表示当前用户发送语音翻译成功后的文本"
+          },
+          {
+            "参数名": "play_length",
+            "类型": "number",
+            "示例": "2287",
+            "说明": "msg_type为voice时，表示当前用户发送语音的语音长度，单位为毫秒(ms)"
+          },
+          {
+            "参数名": "translation_succ",
+            "类型": "bool",
+            "示例": "true",
+            "说明": "msg_type为voice时，表示当前用户发送语音文本是否翻译成功"
+          }
+        ],
+        "Body.reference `Object Payload`": [
+          {
+            "参数名": "content",
+            "类型": "string",
+            "说明": "本消息的文本内容"
+          },
+          {
+            "参数名": "ref_msg",
+            "类型": "object",
+            "说明": "被引用消息摘要"
+          }
+        ],
+        "Body.evaluate_result `Object Payload`": [
+          {
+            "参数名": "value",
+            "类型": "number",
+            "说明": "评价值：1=不够好，2=一般般，3=挺好的"
+          },
+          {
+            "参数名": "reason_list",
+            "类型": "array",
+            "说明": "评价原因列表"
+          },
+          {
+            "参数名": "room_id",
+            "类型": "number",
+            "说明": "会话 ID"
+          },
+          {
+            "参数名": "msg_id",
+            "类型": "number",
+            "说明": "满意度消息 ID"
+          },
+          {
+            "参数名": "evaluate_time",
+            "类型": "timestamp",
+            "说明": "评价时间戳"
+          }
+        ],
+        "Body.reference.ref_msg `Object Payload`": [
+          {
+            "参数名": "msg_id",
+            "类型": "string",
+            "说明": "被引用消息 ID"
+          },
+          {
+            "参数名": "msg_type",
+            "类型": "number",
+            "说明": "被引用消息类型（enMsgType 数值）"
+          },
+          {
+            "参数名": "content",
+            "类型": "string",
+            "说明": "被引用消息内容（文本摘要）"
+          },
+          {
+            "参数名": "from_name",
+            "类型": "string",
+            "说明": "被引用消息发送者昵称"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "工单创建通知",
+      "eventName": "ec_platform_kf_create_mch_ticket",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/platformkf/ec_platform_kf_create_mch_ticket.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "request_data",
+            "类型": "object",
+            "说明": "请求体"
+          }
+        ],
+        "Body.request_data `Object Payload`": [
+          {
+            "参数名": "ticket_id",
+            "类型": "string",
+            "说明": "工单id"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "工单超时通知",
+      "eventName": "ec_platform_kf_ticket_timeout",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/platformkf/ec_platform_kf_ticket_timeout.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "request_data",
+            "类型": "object",
+            "说明": "-"
+          }
+        ],
+        "Body.request_data `Object Payload`": [
+          {
+            "参数名": "ticket_id",
+            "类型": "string",
+            "说明": "工单id"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "物流轨迹推送通知",
+      "eventName": "ewaybill_push_path",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/merchant_callback/ewaybill_push_path.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "OpenID"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间,Unix时间戳"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型,固定为event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型,本接口固定为ewaybill_push_path"
+          },
+          {
+            "参数名": "waybill_info",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.waybill_info `Object Payload`": [
+          {
+            "参数名": "ewaybill_order_id",
+            "类型": "UINT64",
+            "说明": "电子面单订单id",
+            "枚举": "-"
+          },
+          {
+            "参数名": "waybill_id",
+            "类型": "String",
+            "说明": "运单号",
+            "枚举": "-"
+          },
+          {
+            "参数名": "update_time",
+            "类型": "UINT32",
+            "说明": "更新时间，单位秒",
+            "枚举": "-"
+          },
+          {
+            "参数名": "status",
+            "类型": "UINT32",
+            "说明": "轨迹节点状态",
+            "枚举": "枚举值"
+          },
+          {
+            "参数名": "desc",
+            "类型": "String",
+            "说明": "轨迹节点描述",
+            "枚举": "-"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "类目审核结果通知",
+      "eventName": "product_category_audit",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/category_callback/ProductCategoryAudit.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店名称"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "微信团队的OpenID(固定值)"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间,Unix时间戳，即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型,固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型,本接口固定为 product_category_audit"
+          },
+          {
+            "参数名": "ProductCategoryAudit",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.ProductCategoryAudit `Object Payload`": [
+          {
+            "参数名": "audit_id",
+            "类型": "string",
+            "说明": "审核id"
+          },
+          {
+            "参数名": "status",
+            "类型": "number",
+            "说明": "审核状态, 1: 审核中, 2: 审核不通过, 3: 审核通过, 12: 主动取消申请单"
+          },
+          {
+            "参数名": "reason",
+            "类型": "string",
+            "说明": "相关信息"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "商品审核",
+      "eventName": "product_spu_audit",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/product_callback/ProductSpuAudit.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "微信团队的 OpenID(固定值)"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间,Unix时间戳(即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒起至现在的总秒数)"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型,固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型,本接口固定为 product_spu_audit"
+          },
+          {
+            "参数名": "ProductSpuAudit",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.ProductSpuAudit `Object Payload`": [
+          {
+            "参数名": "product_id",
+            "类型": "string",
+            "说明": "商品ID"
+          },
+          {
+            "参数名": "status",
+            "类型": "number",
+            "说明": "状态。2:审核不通过；3:审核通过；4:撤销审核。"
+          },
+          {
+            "参数名": "reason",
+            "类型": "string",
+            "说明": "审核原因，非必填字段"
+          },
+          {
+            "参数名": "audit_info",
+            "类型": "string",
+            "说明": "审核相关信息及提审时携带商家策略状态，非必填字段"
+          },
+          {
+            "参数名": "product_type",
+            "类型": "number",
+            "说明": "商品类型。1:小店自营商品；4:在售赠品；5:非卖商品。"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "商品上下架",
+      "eventName": "product_spu_listing",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/product_callback/ProductSpuListing.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "微信团队的 OpenID(固定值)"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间,Unix时间戳(即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒起至现在的总秒数)"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型,固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型,本接口固定为 product_spu_listing"
+          },
+          {
+            "参数名": "ProductSpuListing",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.ProductSpuListing `Object Payload`": [
+          {
+            "参数名": "product_id",
+            "类型": "string",
+            "说明": "商品ID"
+          },
+          {
+            "参数名": "status",
+            "类型": "number",
+            "说明": "状态。5:上架；11:自主下架；13:系统下架；14:保证金违规下架；15:品牌到期下架; 20:封禁下架。"
+          },
+          {
+            "参数名": "reason",
+            "类型": "string",
+            "说明": "下架原因，非必填字段"
+          },
+          {
+            "参数名": "product_type",
+            "类型": "number",
+            "说明": "商品类型。1:小店自营商品；4:在售赠品；5:非卖商品。"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "商品定时开售",
+      "eventName": "product_spu_timing_onsale",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/product_callback/Product_TimingOnSale_Event_Notification.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "微信团队的 OpenID(固定值)"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间,Unix时间戳(即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒起至现在的总秒数)"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型,固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型,本接口固定为 product_spu_timing_onsale"
+          },
+          {
+            "参数名": "ProductSpuTimingOnSale",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.ProductSpuTimingOnSale `Object Payload`": [
+          {
+            "参数名": "product_id",
+            "类型": "string",
+            "说明": "商品ID"
+          },
+          {
+            "参数名": "oper_type",
+            "类型": "number",
+            "说明": "操作类型。2:取消开售；3:提前开售；4:到时自动开售。"
+          },
+          {
+            "参数名": "onsale_time",
+            "类型": "number",
+            "说明": "原定开售时间，秒级Unix时间戳，0表示没有配置开售时间"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "商品更新",
+      "eventName": "product_spu_update",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/product_callback/ProductSpuUpdate.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "微信团队的 OpenID(固定值)"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间,Unix时间戳(即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒起至现在的总秒数)"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型,固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型,本接口固定为 product_spu_update"
+          },
+          {
+            "参数名": "ProductSpuUpdate",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.ProductSpuUpdate `Object Payload`": [
+          {
+            "参数名": "product_id",
+            "类型": "string",
+            "说明": "商品ID"
+          },
+          {
+            "参数名": "status",
+            "类型": "number",
+            "说明": "操作。0: 更新; 1: 新增; 2: 删除; 3: 彻底删除。"
+          },
+          {
+            "参数名": "product_type",
+            "类型": "number",
+            "说明": "商品类型。1:小店自营商品；4:在售赠品；5:非卖商品。"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "提现二维码回调",
+      "eventName": "qrcode_status",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/funds_callback/qrcode_status.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间，Unix时间戳，即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型，固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型，本接口固定为 qrcode_status"
+          },
+          {
+            "参数名": "qrcode_info",
+            "类型": "object",
+            "说明": "事件主体"
+          }
+        ],
+        "Body.qrcode_info `Object Payload`": [
+          {
+            "参数名": "ticket",
+            "类型": "string",
+            "说明": "二维码ticket"
+          },
+          {
+            "参数名": "status",
+            "类型": "number",
+            "说明": "二维码状态,1.已确认 2.已取消 3.已失效 4.已扫码"
+          },
+          {
+            "参数名": "scan_user_type",
+            "类型": "number",
+            "说明": "扫码者身份, 0.非管理员 1.管理员"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "小店修改头像事件",
+      "eventName": "set_shop_headimg",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/storebasics_callback/set_headimg.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "用户的OpenID"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间,Unix时间戳，即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型,固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型,本接口固定为 set_shop_headimg"
+          },
+          {
+            "参数名": "appid",
+            "类型": "string",
+            "说明": "appid"
+          },
+          {
+            "参数名": "old_head_img_url",
+            "类型": "string",
+            "说明": "小店旧头像URL"
+          },
+          {
+            "参数名": "new_head_img_url",
+            "类型": "string",
+            "说明": "小店新头像URL"
+          }
+        ]
+      },
+      "unavailable": false
+    },
+    {
+      "title": "小店修改名称回调事件",
+      "eventName": "set_shop_nickname",
+      "doc": "https://developers.weixin.qq.com/doc/store/shop/notify/storebasics_callback/set_shop_nickname.html",
+      "schemas": {
+        "请求体 `Request Payload`": [
+          {
+            "参数名": "ToUserName",
+            "类型": "string",
+            "说明": "小店UserName"
+          },
+          {
+            "参数名": "FromUserName",
+            "类型": "string",
+            "说明": "用户的OpenID"
+          },
+          {
+            "参数名": "CreateTime",
+            "类型": "number",
+            "说明": "事件时间,Unix时间戳，即格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总秒数"
+          },
+          {
+            "参数名": "MsgType",
+            "类型": "string",
+            "说明": "消息类型,固定为 event"
+          },
+          {
+            "参数名": "Event",
+            "类型": "string",
+            "说明": "事件类型,本接口固定为 set_shop_nickname"
+          },
+          {
+            "参数名": "appid",
+            "类型": "string",
+            "说明": "appid"
+          },
+          {
+            "参数名": "old_nickname",
+            "类型": "string",
+            "说明": "小店旧昵称"
+          },
+          {
+            "参数名": "new_nickname",
+            "类型": "string",
+            "说明": "小店新昵称"
+          }
+        ]
+      },
+      "unavailable": false
+    }
+  ]
+}
