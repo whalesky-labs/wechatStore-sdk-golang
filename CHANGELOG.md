@@ -1,6 +1,20 @@
-# 更新日志
+# 变更记录
+
+版本说明和归档方式见[维护指南](CONTRIBUTING.md#变更记录)。
 
 ## [Unreleased]
+
+### 优化
+
+- 统一 SDK 首页导航和示例格式，按服务分组展示接口，按业务场景展示回调事件。
+
+## 已发布版本索引
+
+| 版本 | 发布日期（UTC） | 源码 SHA |
+| --- | --- | --- |
+| [v0.1.0](https://github.com/whalesky-labs/wechatStore-sdk-golang/releases/tag/v0.1.0) | 2026-12-25 | [1bdf43840a69](https://github.com/whalesky-labs/wechatStore-sdk-golang/commit/1bdf43840a691f5c10529ad8749a8efbb2fe03c9) |
+
+## [v0.1.0] - 2026-12-25
 
 ### 新增
 
@@ -11,8 +25,3 @@
 - 增加覆盖全部接口与回调类型的测试，以及订单查询和支付回调的离线示例。
 - 补充多店铺授权、接口调用、回调处理和文档同步指南。
 - 支持双版本 Go 检查、逐提交变更记录校验和按版本标签自动发布。
-
-## 已发布版本索引
-
-| 版本 | 发布日期（UTC） | 源码 SHA |
-| --- | --- | --- |
